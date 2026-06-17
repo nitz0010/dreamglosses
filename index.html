@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DreamGlosses — Luxe lip glosses for every mood." />
+  <title>DreamGlosses | Luxe Lip Glosses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="./dreamlogo.jpeg" alt="DreamGlosses Logo" class="logo-img">
+      <h1>DreamGlosses✨</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/orders.html" target="_blank">My Orders</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon" onclick="openCart()">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <section class="hero fade-in">
+    <div class="hero-content">
+      <h2>Glossy lips,<br /><em>your way.</em></h2>
+      <p>High-shine, long-lasting lip glosses for every mood.</p>
+      <a href="#shop" class="cta-button">Shop the Collection</a>
+    </div>
+  </section>
+
+  <section id="about" class="feature-section fade-in">
+    <div class="feature-container">
+      <div class="feature-image">
+        <img src="https://images.pexels.com/photos/3373736/pexels-photo-3373736.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Girl wearing DreamGlosses">
+      </div>
+      <div class="feature-text">
+        <h3 class="quote">"A gloss so good, it feels like a dream."</h3>
+        <p>DreamGlosses was created with one simple mission: to give you that perfect, glass-like shine without the sticky feeling. Our formulas are hydrating, lightweight, and packed with pigment.</p>
+        <p>Whether you're going for a natural everyday tint or a bold pop of color, we have a shade that fits your unique aesthetic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="products fade-in">
+    <h3>The Collection</h3>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section id="reviews" class="reviews-section fade-in">
+    <h3>What Dreamers Say</h3>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Absolutely obsessed with Scarlet! It's my daily go-to now. It stays on for hours and feels so luxurious."</p>
+        <span class="reviewer">- Sarah M.</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Transparent gloss is magic. Not sticky at all and makes my lips look so naturally plump!"</p>
+        <span class="reviewer">- Anjali K.</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Joy is the perfect shade. Fast delivery, and the packaging was absolutely adorable. Buying more soon!"</p>
+        <span class="reviewer">- Priya D.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-section fade-in">
+    <h3>Frequently Asked Questions</h3>
+    <div class="faq-container">
+      <div class="faq-item">
+        <h4>Are your glosses sticky?</h4>
+        <p>Not at all! We formulated DreamGlosses to give maximum high-shine while feeling smooth and hydrating.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do you offer Cash on Delivery?</h4>
+        <p>Yes, we offer Cash on Delivery (COD) as well as secure online UPI payments across India.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How long does shipping take?</h4>
+        <p>Orders are dispatched within 24 hours. Depending on your location, delivery typically takes between 3 to 5 business days.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-in">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>DreamGlosses</h4>
+        <p>Your daily dose of shine.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <a href="#shop" style="color: #fff; text-decoration: none; display: block; margin-bottom: 5px;">Shop</a>
+        <a href="#about" style="color: #fff; text-decoration: none; display: block; margin-bottom: 5px;">About Us</a>
+        <a href="#faq" style="color: #fff; text-decoration: none; display: block;">FAQ</a>
+      </div>
+      <div class="footer-column">
+        <h4>Follow Us</h4>
+        <a href="https://www.instagram.com/_.dreamglosses._/" target="_blank" rel="noopener noreferrer" style="color: #d18a99; font-weight: bold; text-decoration: underline;">@_.dreamglosses._</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DreamGlosses. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="cartBackdrop" hidden>
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="closeCart()">✖</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="cta-button" style="width: 100%; margin-top: 15px;" onclick="openCheckout()">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutBackdrop" hidden>
+    <div class="checkout-modal">
+      <button class="close-btn" onclick="closeCheckout()" style="position: absolute; top: 15px; right: 15px;">✖</button>
+      <h2 style="margin-bottom: 20px; color: #d18a99;">Delivery Details</h2>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="customerName" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required>
+        </div>
+        <div class="form-group">
+          <label>Complete Delivery Address</label>
+          <textarea id="customerAddress" required rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Mode</label>
+          <select id="paymentMode" required>
+            <option value="COD">Cash on Delivery (COD)</option>
+            <option value="UPI">UPI / Online Payment</option>
+          </select>
+        </div>
+        <button type="submit" class="cta-button" style="width:100%; border:none; cursor:pointer;">
+          Place Order (Total: ₹<span id="checkoutTotal">0</span>)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="successBackdrop" hidden>
+    <div class="success-modal">
+      <div style="font-size: 50px; margin-bottom: 10px;">✨</div>
+      <h2 style="color: #d18a99; margin-bottom: 15px;">Order Confirmed!</h2>
+      <p style="margin-bottom: 25px; color: #555;">Thank you! We have received your details and will dispatch your glosses shortly.</p>
+      <button onclick="closeSuccess()" class="cta-button" style="border:none; cursor:pointer;">Continue Shopping</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Item added to cart!</div>
+
+  <script src="/src/main.js"></script>
+</body>
+</html>
